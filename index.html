@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine ❤️</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:linear-gradient(135deg,#ff4d6d,#8b0000);
+  font-family:'Segoe UI',sans-serif;
+  overflow:hidden;
+  text-align:center;
+  color:white;
+}
+
+/* Buttons */
+button{
+  padding:12px 30px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  margin:10px;
+  cursor:pointer;
+  background:white;
+  color:#ff1e56;
+  font-weight:bold;
+  transition:0.3s;
+}
+button:hover{
+  transform:scale(1.1);
+}
+
+/* Beating heart */
+.bigHeart{
+  font-size:150px;
+  animation:beat 1s infinite;
+}
+@keyframes beat{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+}
+
+/* HEART SHAPE */
+.heartBox{
+  position:relative;
+  width:300px;
+  height:300px;
+  background:#fff0f5;
+  transform:rotate(-45deg);
+  margin:auto;
+  box-shadow:0 0 40px rgba(255,0,0,0.6);
+}
+
+.heartBox::before,
+.heartBox::after{
+  content:"";
+  position:absolute;
+  width:300px;
+  height:300px;
+  background:#fff0f5;
+  border-radius:50%;
+  z-index:0;
+}
+
+.heartBox::before{
+  top:-150px;
+  left:0;
+}
+
+.heartBox::after{
+  left:150px;
+  top:0;
+}
+
+/* TEXT INSIDE HEART */
+.heartText{
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%) rotate(45deg);
+  width:80%;
+  text-align:center;
+  font-size:30px;
+  font-weight:bold;
+  color:#ff1e56;
+  z-index:5;
+  text-shadow:
+      0 0 15px #ff0000,
+      0 0 30px #ff4d6d,
+      0 0 50px #ff0000;
+  animation:glowPulse 1.5s infinite alternate;
+}
+
+@keyframes glowPulse{
+  from{
+    text-shadow:
+      0 0 15px #ff0000,
+      0 0 30px #ff4d6d,
+      0 0 50px #ff0000;
+  }
+  to{
+    text-shadow:
+      0 0 25px #ff0000,
+      0 0 45px #ff1e56,
+      0 0 70px #ff0000;
+  }
+}
+
+/* Love Rain */
+.rain{
+  position:absolute;
+  color:#ff0000;
+  animation:fall linear forwards;
+}
+@keyframes fall{
+  to{
+    transform:translateY(100vh) rotate(360deg);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div id="content">
+  <h1>Knock… Knock… 🚪</h1>
+  <h2>Open the door?</h2>
+  <button onclick="firstYes()">Yes</button>
+  <button onclick="sayNo()">No</button>
+</div>
+
+<script>
+
+function firstYes(){
+  document.getElementById("content").innerHTML = `
+    <h1>Are you ready? 👀✨</h1>
+    <button onclick="finalYes()">Yes</button>
+    <button onclick="sayNo()">No</button>
+  `;
+}
+
+function sayNo(){
+  document.getElementById("content").innerHTML = `
+    <h1>Please say yes 🥺</h1>
+    <button onclick="finalYes()">Yes</button>
+  `;
+}
+
+function finalYes(){
+  document.body.style.background="linear-gradient(135deg,#8b0000,#ff0000)";
+  document.getElementById("content").innerHTML = `
+    <div class="bigHeart">❤️</div>
+  `;
+
+  setTimeout(showFinal,2000);
+}
+
+function showFinal(){
+  document.getElementById("content").innerHTML = `
+    <div class="heartBox">
+      <div class="heartText">
+        YAYYYYY❤️<br>
+    HAPPY VALENTINE’S DAY<br>
+         madam 💘
+      </div>
+    </div>
+  `;
+
+  loveRain();
+}
+
+function loveRain(){
+  setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="rain";
+    heart.innerHTML="❤️";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.fontSize=(20+Math.random()*30)+"px";
+    heart.style.animationDuration=(2+Math.random()*3)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>{heart.remove();},5000);
+  },120);
+}
+
+</script>
+
+</body>
+</html>
